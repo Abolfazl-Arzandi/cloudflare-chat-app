@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8fafc" />
+    <title>Cloudflare Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" type="module" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="sidebar" aria-label="Chat settings">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <div>
+            <h1>Cloud Chat</h1>
+            <p>Realtime rooms on Cloudflare</p>
+          </div>
+        </div>
+
+        <form class="profile" id="profileForm">
+          <label>
+            <span>Your name</span>
+            <input id="nameInput" name="name" autocomplete="name" maxlength="32" />
+          </label>
+          <label>
+            <span>Room</span>
+            <input id="roomInput" name="room" autocomplete="off" maxlength="40" />
+          </label>
+          <label>
+            <span>Color</span>
+            <input id="colorInput" name="color" type="color" />
+          </label>
+          <button type="submit" class="primary">Join room</button>
+        </form>
+
+        <div class="share-box">
+          <span>Room link</span>
+          <div class="copy-row">
+            <input id="shareLink" readonly aria-label="Room link" />
+            <button id="copyButton" type="button" class="icon-button" aria-label="Copy room link" title="Copy room link">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="10" height="10" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="people">
+          <div class="section-title">
+            <span>Online</span>
+            <strong id="onlineCount">0</strong>
+          </div>
+          <ul id="peopleList"></ul>
+        </div>
+      </section>
+
+      <section class="chat-panel" aria-label="Chat room">
+        <header class="chat-header">
+          <div>
+            <span class="eyebrow">Room</span>
+            <h2 id="roomTitle">general</h2>
+          </div>
+          <div class="status" id="status">
+            <span class="status-dot"></span>
+            Connecting
+          </div>
+        </header>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <div class="typing" id="typing"></div>
+
+        <form class="composer" id="messageForm">
+          <textarea id="messageInput" rows="1" maxlength="1000" placeholder="Write a message..." aria-label="Message"></textarea>
+          <button type="submit" class="send-button" aria-label="Send message" title="Send message">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z"></path>
+              <path d="M22 2 11 13"></path>
+            </svg>
+          </button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
