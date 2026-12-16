@@ -2,6 +2,13 @@
 
 A complete realtime chat website built for Cloudflare Workers, Static Assets, and Durable Objects.
 
+## 🛠️ Tech Stack
+
+- **Backend:** TypeScript on Cloudflare Workers
+- **Realtime state:** Durable Objects (one `ChatRoom` per room, SQLite-backed) over WebSockets
+- **Frontend:** Vanilla HTML/CSS/JavaScript in `public/`, served as Cloudflare Static Assets
+- **Tooling:** Wrangler for local development and deployment
+
 ## Features
 
 - Realtime rooms over WebSockets
@@ -44,3 +51,7 @@ wrangler.jsonc Cloudflare deployment configuration
 - Room names use lowercase letters, numbers, and hyphens.
 - The app stores the latest 100 messages for each room in Durable Object storage.
 - For production moderation, add authentication, rate limits, and content policy rules before opening large public rooms.
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE).
